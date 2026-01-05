@@ -2,11 +2,11 @@ from app import app, db, Hero, Power, HeroPower
 
 def seed_data():
     with app.app_context():
-        # Clear existing data
+        
         db.drop_all()
         db.create_all()
         
-        # Create heroes
+    
         heroes = [
             Hero(name="Kamala Khan", super_name="Ms. Marvel"),
             Hero(name="Doreen Green", super_name="Squirrel Girl"),
@@ -20,7 +20,7 @@ def seed_data():
             Hero(name="Elektra Natchios", super_name="Elektra")
         ]
         
-        # Create powers
+        
         powers = [
             Power(name="super strength", description="gives the wielder super-human strengths"),
             Power(name="flight", description="gives the wielder the ability to fly through the skies at supersonic speed"),

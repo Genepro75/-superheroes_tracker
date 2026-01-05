@@ -8,7 +8,7 @@ app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///superheroes.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-# Flask-Mail configuration
+
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
 app.config['MAIL_USE_TLS'] = True
@@ -19,7 +19,7 @@ db = SQLAlchemy(app)
 migrate = Migrate(app, db)
 mail = Mail(app)
 
-# Models
+
 class Hero(db.Model):
     __tablename__ = 'heroes'
     
@@ -77,7 +77,7 @@ class HeroPower(db.Model):
             data['power'] = self.power.to_dict()
         return data
 
-# Validations
+
 @db.event.listens_for(HeroPower.strength, 'set')
 def validate_strength(target, value, oldvalue, initiator):
     if value not in ['Strong', 'Weak', 'Average']:
@@ -88,7 +88,6 @@ def validate_description(target, value, oldvalue, initiator):
     if not value or len(value) < 20:
         raise ValueError("Description must be at least 20 characters long")
 
-# Routes
 @app.route('/heroes', methods=['GET'])
 def get_heroes():
     heroes = Hero.query.all()
@@ -144,9 +143,7 @@ def create_hero_power():
         db.session.commit()
         return jsonify(hero_power.to_dict(include_relationships=True)), 201
     except (ValueError, KeyError) as e:
-        return jsonify({'errors': [str(e)]}), 400
-
-# Email functionality
+        return jsonify({'errors': [str(e)]}), 
 @app.route('/send-email', methods=['POST'])
 def send_email():
     try:

@@ -3,7 +3,7 @@
 A Flask REST API for tracking superheroes and their superpowers.
 
 ## Author
-Alvin Otuya
+Eugene Otuya
 
 ## Description
 This API allows you to manage superheroes, their superpowers, and the relationships between them. It provides endpoints to create, read, update heroes, powers, and hero-power associations.
